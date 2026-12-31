@@ -52,3 +52,25 @@ have CMake installed (http://www.cmake.org/cmake/resources/software.html).
 After that you can build the firmware by invoking make in software/.
 The firmware (.zbin) can then be found in software/build/ and uploaded
 with brickv (click button "Flashing" on start screen).
+
+Virtual RS485 Bricklet
+----------------------
+
+software/emulator/ runs this firmware on simulated hardware with a simulated
+energy meter (Eastron SDM630). It is used to test the firmware of the WARP
+Charger in esp-emulator (https://github.com/espressif/esp-emulator) without
+hardware.
+
+If clang and Rust with the wasm32-unknown-unknown target are installed, make
+also creates software/build/rs485-bricklet-firmware.wasm. To build only this
+file, use software/emulator/build.py.
+
+- c/hardware.c replaces the hardware access of the firmware. Add new hardware
+  access and new init and tick functions of main.c here.
+- The parts that are used by all Bricklets are in bricklib2/emulator/.
+- Add new source files to build.py.
+- Only Modbus RTU is supported.
+
+Copy the .wasm together with the .zbin to
+software/src/modules/meters_rs485_bricklet/ in esp32-firmware. The usage is
+described in software/test_runner/README.md there.
